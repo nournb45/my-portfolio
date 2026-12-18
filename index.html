@@ -174,47 +174,17 @@
             </div>
           </article>
 
-          <article class="card card-featured" aria-labelledby="load-title">
-            <a class="card-media chart" href="images/tetouan-forecast.png" target="_blank" rel="noopener">
-              <picture>
-                <source media="(max-width: 600px)" srcset="images/tetouan-forecast-phone.png" width="624" height="484">
-                <img src="images/tetouan-forecast.png" alt="First test week, 1 to 8 November 2017: actual Zone 1 load in Tetouan against the same-time-last-week baseline and the tuned XGBoost forecast, 24 hours ahead. Both forecasts follow the daily cycle closely." width="1540" height="532" loading="lazy">
-              </picture>
-              <span class="chart-hint" aria-hidden="true">Two days shown. Tap for the full week&nbsp;→</span>
-              <span class="visually-hidden">Open the forecast chart full size (opens in a new tab)</span>
+          <article class="card" aria-labelledby="load-title">
+            <a class="card-media" href="images/tetouan-forecast.png" target="_blank" rel="noopener">
+              <img src="images/tetouan-forecast-card.png" alt="Three days of the test week, November 2017: actual Zone 1 load in Tetouan against the same-time-last-week baseline and the tuned XGBoost forecast, 24 hours ahead." width="792" height="486" loading="lazy">
+              <span class="visually-hidden">Open the full test-week chart (opens in a new tab)</span>
             </a>
             <div class="card-body">
-              <h3 id="load-title">Day-ahead electricity demand forecasting</h3>
-              <p>Forecasts the load of one Tetouan distribution zone 24 hours ahead at 10-minute resolution, and checks honestly whether machine learning beats the simple rules a grid operator could use: “tomorrow looks like today” and “tomorrow looks like the same day last week”.</p>
-
-              <ul class="stats">
-                <li><strong>+21.9%</strong> average skill over “same time last week”, across three rolling test windows</li>
-                <li><strong>−0.9%</strong> skill on the Nov–Dec test: there, last week’s curve still wins</li>
-                <li><strong>52,416</strong> records at 10-minute steps (UCI, 2017)</li>
-              </ul>
-              <p class="note">Every choice is made on validation only, the test period is scored once, and the pipeline checks for data leakage on every run.</p>
-              <p class="tech">Python · XGBoost · Random Forest · Time series · Feature engineering · Leakage checks</p>
-
-              <div class="card-actions">
-                <a class="arrow-link" href="https://github.com/nournb45/tetouan-load-forecasting" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </div>
-
-              <details class="more">
-                <summary>How I built it</summary>
-                <div class="more-body">
-                  <h4>Problem</h4>
-                  <p>A grid operator plans tomorrow’s supply today. Predict Zone 1 load for the next day, every 10 minutes, and compare it with the baselines “same time yesterday” and “same time last week”.</p>
-                  <h4>Approach</h4>
-                  <p>Chronological split (train Jan–Sep, validate Oct, test Nov–Dec). Load lags, weather from 24 hours earlier, calendar and Moroccan holiday features, with every input at least 24 hours old. Random Forest, a tuned XGBoost, a residual XGBoost and a blend with the weekly baseline, all selected on validation. Then a rolling-origin check on three test windows.</p>
-                  <h4>What I learned</h4>
-                  <ul>
-                    <li>Beating a good seasonal baseline is much harder than beating a weak one.</li>
-                    <li>The answer depends on the period: about a third better than the weekly baseline in September and October, slightly worse in the calm weeks of November and December.</li>
-                    <li>A single validation month can shape every choice. Next time I would select across several windows.</li>
-                    <li>Next steps: weather forecasts instead of yesterday’s weather, a Ramadan flag and more years of data.</li>
-                  </ul>
-                </div>
-              </details>
+              <h3 id="load-title">Day-ahead load forecasting</h3>
+              <p>Forecasts electricity demand in one Tetouan zone 24 hours ahead, every 10 minutes, and checks honestly whether machine learning beats “same time last week”.</p>
+              <p class="my-part"><strong>Result:</strong> +21.9% average skill across three test windows, but −0.9% on Nov–Dec, where last week’s curve still wins.</p>
+              <p class="tech">Python · XGBoost · Random Forest · Time series</p>
+              <a class="arrow-link" href="https://github.com/nournb45/tetouan-load-forecasting" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
             </div>
           </article>
 

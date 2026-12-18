@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
@@ -176,7 +176,11 @@
 
           <article class="card card-featured" aria-labelledby="load-title">
             <a class="card-media chart" href="images/tetouan-forecast.png" target="_blank" rel="noopener">
-              <img src="images/tetouan-forecast.png" alt="First test week, 1 to 8 November 2017: actual Zone 1 load in Tetouan against the same-time-last-week baseline and the tuned XGBoost forecast, 24 hours ahead. Both forecasts follow the daily cycle closely." width="1540" height="532" loading="lazy">
+              <picture>
+                <source media="(max-width: 600px)" srcset="images/tetouan-forecast-phone.png" width="624" height="484">
+                <img src="images/tetouan-forecast.png" alt="First test week, 1 to 8 November 2017: actual Zone 1 load in Tetouan against the same-time-last-week baseline and the tuned XGBoost forecast, 24 hours ahead. Both forecasts follow the daily cycle closely." width="1540" height="532" loading="lazy">
+              </picture>
+              <span class="chart-hint" aria-hidden="true">Two days shown. Tap for the full week&nbsp;→</span>
               <span class="visually-hidden">Open the forecast chart full size (opens in a new tab)</span>
             </a>
             <div class="card-body">

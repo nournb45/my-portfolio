@@ -151,7 +151,7 @@
       feeds[session.inputNames[0]] = input;
 
       if (!warmedUp) {                 // first run compiles kernels: don't count it
-        setStatus("Warming up…");
+        setStatus("Warming up the model…");
         await session.run(feeds);
         warmedUp = true;
       }
@@ -163,7 +163,7 @@
       render(softmax(logits), button.getAttribute("data-true"), ms);
     } catch (err) {
       console.error("Demo failed:", err);
-      setStatus("Sorry, the model could not run in this browser. You can still see the code on GitHub.", true);
+      setStatus("We couldn’t run the model in this browser. The code is on GitHub if you’d like to try it locally.", true);
     } finally {
       samples.forEach(function (b) { b.disabled = false; });
       busy = false;

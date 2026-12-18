@@ -1,8 +1,6 @@
 "use strict";
 
-/* ============================================================
-   Theme toggle (dark by default, choice saved in localStorage)
-   ============================================================ */
+/* ---------- Theme toggle (dark by default, choice saved in localStorage) ---------- */
 (function setupTheme() {
   const root = document.documentElement;
   const button = document.querySelector(".theme-toggle");
@@ -10,9 +8,9 @@
 
   function apply(theme) {
     root.setAttribute("data-theme", theme);
-    const next = theme === "dark" ? "light" : "dark";
-    button.setAttribute("aria-label", "Switch to " + next + " mode");
-    if (metaTheme) metaTheme.setAttribute("content", theme === "dark" ? "#0b0f14" : "#f7f9fb");
+    button.setAttribute("aria-label", "Switch to " + (theme === "dark" ? "light" : "dark") + " theme");
+    // Match the browser bar to the page surface token
+    if (metaTheme) metaTheme.setAttribute("content", getComputedStyle(root).getPropertyValue("--ds-surface").trim());
   }
 
   apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
@@ -20,13 +18,11 @@
   button.addEventListener("click", function () {
     const theme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     apply(theme);
-    try { localStorage.setItem("theme", theme); } catch (e) { /* ignore */ }
+    try { localStorage.setItem("theme", theme); } catch (e) { /* storage blocked */ }
   });
 })();
 
-/* ============================================================
-   Mobile navigation
-   ============================================================ */
+/* ---------- Navigation: phone menu and the current section ---------- */
 (function setupNav() {
   const toggle = document.querySelector(".nav-toggle");
   const links = document.getElementById("nav-links");
@@ -48,22 +44,48 @@
       toggle.focus();
     }
   });
+
+  // Mark the link of the section being read
+  if (!("IntersectionObserver" in window)) return;
+  const anchors = Array.from(links.querySelectorAll('a[href^="#"]'));
+  const sections = anchors.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      anchors.forEach(function (a, i) {
+        if (sections[i] === entry.target) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach(function (s) { if (s) io.observe(s); });
 })();
 
-/* ============================================================
-   Project images: show a neat placeholder if a file is missing
-   ============================================================ */
-document.querySelectorAll(".project-media img").forEach(function (img) {
-  function markMissing() { img.classList.add("is-missing"); }
-  if (img.complete && img.naturalWidth === 0) markMissing();
-  img.addEventListener("error", markMissing);
-});
+/* ---------- Sections fade in once (skipped with reduced motion) ---------- */
+(function setupReveal() {
+  if (!document.documentElement.classList.contains("motion") || !("IntersectionObserver" in window)) return;
+  const targets = document.querySelectorAll(".section-head, .card, .next-project, .subsection-title, .legend, .learning, .about, .contact-links");
+  const io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      const el = entry.target;
+      io.unobserve(el);
+      el.classList.add("is-in");
+      // Hand the element back to its normal styles (so the hover lift works) after the fade
+      setTimeout(function () { el.classList.remove("reveal", "is-in"); }, 400);
+    });
+  }, { threshold: 0.1 });
+  targets.forEach(function (el) {
+    // Anything already on screen stays visible, so nothing flashes or shifts on load
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add("reveal");
+    io.observe(el);
+  });
+})();
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
-/* ============================================================
-   Recommendations (Supabase)
-   ============================================================ */
+/* ---------- Recommendations (Supabase) ---------- */
 (function setupRecommendations() {
   const TABLE = "recommendations";
   const RATE_LIMIT_KEY = "rec_last_submit";
@@ -72,6 +94,7 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   const MSG_MAX = 600;
 
   const statusEl = document.getElementById("rec-status");
+  const emptyEl = document.getElementById("rec-empty");
   const listEl = document.getElementById("rec-list");
   const form = document.getElementById("rec-form");
   const submitBtn = document.getElementById("rec-submit");
@@ -84,7 +107,8 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   const honeypotEl = document.getElementById("rec-website");
   const submitLabel = submitBtn.textContent;
 
-  /* ---- Supabase client ---- */
+  const SUCCESS_TEXT = "Thanks! Your recommendation will show up here once I’ve approved it.";
+
   let client = null;
   const configured =
     typeof SUPABASE_URL === "string" &&
@@ -102,9 +126,9 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
     client = null;
   }
 
-  /* ---- Helpers ---- */
   function setFeedback(text, type) {
     feedbackEl.textContent = text;
+    feedbackEl.hidden = !text;
     feedbackEl.classList.toggle("is-success", type === "success");
     feedbackEl.classList.toggle("is-error", type === "error");
   }
@@ -122,31 +146,26 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   function formatDate(iso) {
     const d = new Date(iso);
     if (isNaN(d.getTime())) return "";
-    return d.toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" });
+    return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
   function getLastSubmit() {
-    try {
-      return Number(localStorage.getItem(RATE_LIMIT_KEY)) || 0;
-    } catch (e) {
-      return 0;
-    }
+    try { return Number(localStorage.getItem(RATE_LIMIT_KEY)) || 0; } catch (e) { return 0; }
   }
 
   function setLastSubmit() {
-    try { localStorage.setItem(RATE_LIMIT_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(RATE_LIMIT_KEY, String(Date.now())); } catch (e) { /* storage blocked */ }
   }
 
-  /* ---- Rendering (textContent only: never innerHTML with user data) ---- */
+  // Rendering uses textContent only: never innerHTML with visitor text
   function renderCard(rec) {
     const figure = document.createElement("figure");
-    figure.className = "rec-card";
+    figure.className = "card rec-card";
 
     const quote = document.createElement("blockquote");
     quote.textContent = rec.message;
 
     const caption = document.createElement("figcaption");
-
     const name = document.createElement("span");
     name.className = "rec-name";
     if (rec.linkedin_url && isLinkedInUrl(rec.linkedin_url)) {
@@ -183,10 +202,11 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   }
 
   async function loadRecommendations() {
+    emptyEl.hidden = true;
     if (!client) {
       statusEl.textContent = configured
-        ? "Recommendations could not be loaded right now. Please try again later."
-        : "Recommendations are not connected yet.";
+        ? "We couldn’t load recommendations. Try again later."
+        : "Recommendations aren’t connected yet.";
       return;
     }
 
@@ -200,25 +220,22 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
         .eq("approved", true)
         .order("created_at", { ascending: false })
         .limit(50);
-
       if (error) throw error;
 
+      statusEl.textContent = "";
       if (!data || data.length === 0) {
-        statusEl.textContent = "Be the first to leave a recommendation.";
+        emptyEl.hidden = false;
         return;
       }
-
       const fragment = document.createDocumentFragment();
       data.forEach(function (rec) { fragment.appendChild(renderCard(rec)); });
       listEl.appendChild(fragment);
-      statusEl.textContent = "";
     } catch (err) {
       console.error("Failed to load recommendations:", err);
-      statusEl.textContent = "Recommendations could not be loaded right now. Please try again later.";
+      statusEl.textContent = "We couldn’t load recommendations. Try again later.";
     }
   }
 
-  /* ---- Form ---- */
   function updateCount() {
     const len = messageEl.value.trim().length;
     countEl.textContent = len + " / " + MSG_MAX + " characters (minimum " + MSG_MIN + ")";
@@ -226,30 +243,41 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   messageEl.addEventListener("input", updateCount);
   updateCount();
 
-  [nameEl, linkedinEl, messageEl].forEach(function (el) {
-    el.addEventListener("input", function () { el.removeAttribute("aria-invalid"); });
+  const fields = [nameEl, roleEl, linkedinEl, messageEl];
+
+  function setFieldError(input, text) {
+    const errorEl = document.getElementById(input.id + "-error");
+    if (text) {
+      input.setAttribute("aria-invalid", "true");
+      errorEl.textContent = text;
+      errorEl.hidden = false;
+    } else {
+      input.removeAttribute("aria-invalid");
+      errorEl.textContent = "";
+      errorEl.hidden = true;
+    }
+  }
+
+  fields.forEach(function (el) {
+    el.addEventListener("input", function () { setFieldError(el, ""); });
   });
 
   function validate(values) {
     const errors = [];
-    [nameEl, linkedinEl, messageEl].forEach(function (el) { el.removeAttribute("aria-invalid"); });
-
-    if (values.name.length < 2) {
-      errors.push({ el: nameEl, msg: "Please enter your name." });
-    } else if (values.name.length > 80) {
-      errors.push({ el: nameEl, msg: "Your name must be 80 characters or fewer." });
+    if (values.name.length < 2 || values.name.length > 80) {
+      errors.push([nameEl, "Enter your name (2 to 80 characters)."]);
     }
     if (values.role.length > 100) {
-      errors.push({ el: roleEl, msg: "Role must be 100 characters or fewer." });
+      errors.push([roleEl, "Keep the role under 100 characters."]);
     }
     if (values.linkedin_url && (!isLinkedInUrl(values.linkedin_url) || values.linkedin_url.length > 200)) {
-      errors.push({ el: linkedinEl, msg: "LinkedIn URL must start with https://www.linkedin.com/ (or leave it empty)." });
+      errors.push([linkedinEl, "Enter a link that starts with https://www.linkedin.com/, or leave it empty."]);
     }
     if (values.message.length < MSG_MIN || values.message.length > MSG_MAX) {
-      errors.push({ el: messageEl, msg: "Your message must be between " + MSG_MIN + " and " + MSG_MAX + " characters." });
+      errors.push([messageEl, "Write between " + MSG_MIN + " and " + MSG_MAX + " characters."]);
     }
-
-    errors.forEach(function (e) { e.el.setAttribute("aria-invalid", "true"); });
+    fields.forEach(function (el) { setFieldError(el, ""); });
+    errors.forEach(function (e) { setFieldError(e[0], e[1]); });
     return errors;
   }
 
@@ -264,30 +292,29 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
       message: messageEl.value.trim()
     };
 
-    // Honeypot: real people never see this field. Pretend it worked.
+    // Honeypot: people never see this field, so pretend it worked
     if (honeypotEl.value) {
       form.reset();
       updateCount();
-      setFeedback("Thank you! Your recommendation will appear once approved.", "success");
+      setFeedback(SUCCESS_TEXT, "success");
       return;
     }
 
     const errors = validate(values);
     if (errors.length) {
-      setFeedback(errors[0].msg, "error");
-      errors[0].el.focus();
+      errors[0][0].focus();
       return;
     }
 
     const elapsed = Date.now() - getLastSubmit();
     if (elapsed < RATE_LIMIT_MS) {
       const minutes = Math.ceil((RATE_LIMIT_MS - elapsed) / 60000);
-      setFeedback("You've already sent a recommendation recently. Please try again in about " + minutes + " minute" + (minutes === 1 ? "" : "s") + ".", "error");
+      setFeedback("You’ve already sent one in the last hour. Try again in about " + minutes + " minute" + (minutes === 1 ? "" : "s") + ".", "error");
       return;
     }
 
     if (!client) {
-      setFeedback("Sorry, recommendations are not available right now. Please reach out on LinkedIn instead.", "error");
+      setFeedback("We can’t take recommendations right now. Message me on LinkedIn instead.", "error");
       return;
     }
 
@@ -295,7 +322,7 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
     submitBtn.textContent = "Sending…";
 
     try {
-      // No .select() after insert: visitors are not allowed to read unapproved rows.
+      // No .select() after insert: visitors can't read unapproved rows
       const { error } = await client.from(TABLE).insert({
         name: values.name,
         role: values.role || null,
@@ -307,10 +334,10 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
       setLastSubmit();
       form.reset();
       updateCount();
-      setFeedback("Thank you! Your recommendation will appear once approved.", "success");
+      setFeedback(SUCCESS_TEXT, "success");
     } catch (err) {
       console.error("Failed to send recommendation:", err);
-      setFeedback("Sorry, something went wrong and your recommendation was not sent. Please check your connection and try again.", "error");
+      setFeedback("We couldn’t send your recommendation. Try again in a minute.", "error");
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = submitLabel;

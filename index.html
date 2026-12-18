@@ -26,6 +26,10 @@
         document.documentElement.setAttribute("data-theme", savedTheme);
       }
     } catch (e) { /* storage blocked: keep dark default */ }
+    // Motion is allowed unless the visitor asked for reduced motion
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("motion");
+    }
   </script>
 </head>
 <body>
@@ -60,9 +64,10 @@
     <!-- HERO -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero-bg" aria-hidden="true"></div>
+      <canvas class="hero-net" aria-hidden="true"></canvas>
       <div class="container hero-inner">
         <p class="badge"><span class="dot" aria-hidden="true"></span> Open to AI/ML internships · remote or on-site</p>
-        <h1 id="hero-title">Nour Nebli<span class="hero-role">ML engineer in training</span></h1>
+        <h1 id="hero-title"><span class="decode" data-decode>Nour Nebli</span><span class="hero-role"><span class="decode" data-decode data-decode-delay="250">ML engineer in training</span></span></h1>
         <p class="hero-pitch">I build and deploy compact, explainable computer-vision models.</p>
         <p class="hero-sub">Software Engineering student at ISIMS, Sfax, Tunisia · PyTorch · ONNX · Grad-CAM</p>
         <div class="hero-actions">
@@ -84,16 +89,19 @@
       <h2 id="highlights-title" class="sr-only">Highlights from the Steel Defect Inspection project</h2>
       <ul class="stat-row">
         <li class="stat">
-          <span class="stat-value">99.3%</span>
+          <span class="stat-value" data-count="99.3" data-suffix="%">99.3%</span>
           <span class="stat-label">test accuracy</span>
+          <span class="stat-bar" aria-hidden="true"><span></span></span>
         </li>
         <li class="stat">
-          <span class="stat-value">3.6&nbsp;ms</span>
+          <span class="stat-value" data-count="3.6" data-suffix="&nbsp;ms">3.6&nbsp;ms</span>
           <span class="stat-label">CPU inference / image</span>
+          <span class="stat-bar" aria-hidden="true"><span></span></span>
         </li>
         <li class="stat">
-          <span class="stat-value">8.9&nbsp;MB</span>
+          <span class="stat-value" data-count="8.9" data-suffix="&nbsp;MB">8.9&nbsp;MB</span>
           <span class="stat-label">model size</span>
+          <span class="stat-bar" aria-hidden="true"><span></span></span>
         </li>
       </ul>
       <p class="stat-caption">Steel defect classifier · MobileNetV2 · ONNX Runtime on a laptop CPU</p>
@@ -104,10 +112,28 @@
       <p class="eyebrow">Featured work</p>
       <h2 id="ai-projects-title">AI Projects</h2>
 
-      <article class="project-feature">
-        <figure class="project-media">
-          <img src="images/steel-gradcam.jpg" alt="Grad-CAM heatmaps from MobileNetV2 on twelve steel surface images, two per defect class (crazing, inclusion, patches, pitted surface, rolled-in scale, scratches). Each is classified correctly and the heat concentrates on the defect." loading="lazy" width="1690" height="624">
-          <figcaption class="media-fallback" aria-hidden="true">Grad-CAM preview</figcaption>
+      <article class="project-feature" data-tilt="0">
+        <figure class="gradcam">
+          <div class="gc-stage" style="--pos: 50%">
+            <picture>
+              <source media="(max-width: 600px)" srcset="images/steel-plain-narrow.jpg" width="616" height="824">
+              <img class="gc-img" src="images/steel-plain-wide.jpg" alt="Twelve steel surface test images, two per defect class, as the model receives them." width="1240" height="408" loading="lazy">
+            </picture>
+            <picture class="gc-heat">
+              <source media="(max-width: 600px)" srcset="images/steel-gradcam-narrow.jpg" width="616" height="824">
+              <img class="gc-img" src="images/steel-gradcam-wide.jpg" alt="The same twelve images with MobileNetV2 Grad-CAM heatmaps: the heat concentrates on each defect." width="1240" height="408" loading="lazy">
+            </picture>
+            <div class="gc-handle" aria-hidden="true"><span></span></div>
+            <span class="gc-label gc-label-left" aria-hidden="true">Grad-CAM</span>
+            <span class="gc-label gc-label-right" aria-hidden="true">Input image</span>
+            <input class="gc-range" type="range" min="0" max="100" value="50" step="1" aria-label="Grad-CAM reveal: percentage of the image showing the heatmap">
+          </div>
+          <figcaption class="gc-caption">
+            <strong>See what the model sees.</strong> Drag across the images, or focus the slider and use the arrow keys, to reveal the Grad-CAM heatmap.
+            Twelve test images, two per class; the model classifies all twelve correctly.
+            <span class="gc-cols-wide">Columns, left to right: crazing, inclusion, patches, pitted surface, rolled-in scale, scratches.</span>
+            <span class="gc-cols-narrow">Top two rows, left to right: crazing, inclusion, patches. Bottom two rows: pitted surface, rolled-in scale, scratches.</span>
+          </figcaption>
         </figure>
 
         <div class="project-body">
@@ -149,7 +175,25 @@
 
           <div class="project-actions">
             <a class="btn btn-primary" href="https://github.com/nournb45/steel-defect-inspection" target="_blank" rel="noopener">View code</a>
-            <span class="btn btn-disabled" aria-disabled="true">Demo (coming soon)</span>
+            <button class="btn btn-ghost" type="button" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">Try the model in your browser</button>
+          </div>
+
+          <div class="demo" id="demo-panel" hidden>
+            <p class="demo-intro">This runs the real MobileNetV2 ONNX model in your browser with ONNX Runtime Web. Pick a test image: nothing is uploaded. The first run downloads about 12&nbsp;MB (model and runtime).</p>
+            <div class="demo-samples" role="group" aria-label="Test images, one per defect class">
+              <button type="button" class="demo-sample" data-src="models/samples/crazing.png" data-true="crazing" aria-pressed="false"><img src="models/samples/crazing.png" alt="" width="224" height="224" loading="lazy"><span>crazing</span></button>
+              <button type="button" class="demo-sample" data-src="models/samples/inclusion.png" data-true="inclusion" aria-pressed="false"><img src="models/samples/inclusion.png" alt="" width="224" height="224" loading="lazy"><span>inclusion</span></button>
+              <button type="button" class="demo-sample" data-src="models/samples/patches.png" data-true="patches" aria-pressed="false"><img src="models/samples/patches.png" alt="" width="224" height="224" loading="lazy"><span>patches</span></button>
+              <button type="button" class="demo-sample" data-src="models/samples/pitted-surface.png" data-true="pitted surface" aria-pressed="false"><img src="models/samples/pitted-surface.png" alt="" width="224" height="224" loading="lazy"><span>pitted surface</span></button>
+              <button type="button" class="demo-sample" data-src="models/samples/rolled-in-scale.png" data-true="rolled-in scale" aria-pressed="false"><img src="models/samples/rolled-in-scale.png" alt="" width="224" height="224" loading="lazy"><span>rolled-in scale</span></button>
+              <button type="button" class="demo-sample" data-src="models/samples/scratches.png" data-true="scratches" aria-pressed="false"><img src="models/samples/scratches.png" alt="" width="224" height="224" loading="lazy"><span>scratches</span></button>
+            </div>
+            <p class="demo-status" id="demo-status" role="status" aria-live="polite">Pick an image to run the model.</p>
+            <div class="demo-result" id="demo-result" hidden>
+              <p class="demo-pred"><span class="demo-pred-label">Prediction</span> <strong id="demo-pred"></strong> <span id="demo-conf"></span></p>
+              <ul class="demo-bars" id="demo-bars" aria-label="Probability for each class"></ul>
+              <p class="demo-meta" id="demo-meta"></p>
+            </div>
           </div>
         </div>
       </article>
@@ -163,7 +207,7 @@
     <!-- EXPERIENCE -->
     <section class="section container" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">Experience</h2>
-      <article class="experience card">
+      <article class="experience card" data-tilt="2">
         <header class="experience-head">
           <div>
             <h3>Software Development Intern · SBM</h3>
@@ -194,7 +238,7 @@
     <section class="section container" aria-labelledby="other-projects-title">
       <h2 id="other-projects-title">Other Projects</h2>
       <div class="card-grid">
-        <article class="card project-card">
+        <article class="card project-card" data-tilt="6">
           <figure class="project-media small">
             <a class="media-link" href="images/oliveconnect-full.jpg" target="_blank" rel="noopener">
               <img src="images/oliveconnect.jpg" alt="OliveConnect home page: an olive cooperative in Sfax, with 18 member orchards, 3 partner mills and 40.6 t harvested this season" loading="lazy" width="1000" height="469">
@@ -208,7 +252,7 @@
           <a class="link-arrow" href="https://github.com/eyadammak2002/OliveConnect" target="_blank" rel="noopener">View code <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card project-card">
+        <article class="card project-card" data-tilt="6">
           <figure class="project-media small">
             <img src="images/netlens.jpg" alt="NetLens home dashboard showing proxy requests, bytes transferred and cache hit rates" loading="lazy" width="1000" height="562">
             <figcaption class="media-fallback" aria-hidden="true">NetLens</figcaption>
@@ -219,7 +263,7 @@
           <a class="link-arrow" href="https://github.com/nournb45/netlens" target="_blank" rel="noopener">View code <span aria-hidden="true">→</span></a>
         </article>
 
-        <article class="card project-card">
+        <article class="card project-card" data-tilt="6">
           <figure class="project-media small media-pair">
             <a href="images/calma-home.jpg" target="_blank" rel="noopener">
               <img src="images/calma-home.jpg" alt="Calma WorkSpace home page: coworking and meeting rooms in Tunis, with a Book a room button" loading="lazy" width="762" height="428">
@@ -348,8 +392,10 @@
     </div>
   </footer>
 
+  <script src="motion.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="demo.js"></script>
 </body>
 </html>

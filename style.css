@@ -235,8 +235,6 @@ a:hover { color: var(--accent-strong); }
     var(--bg-elev-2);
   border-bottom: 1px solid var(--border);
 }
-.project-feature .project-media { min-height: 0; padding: clamp(0.75rem, 2vw, 1.25rem); background: #ffffff; }
-.project-feature .project-media img { height: auto; object-fit: contain; border-radius: 8px; }
 .project-media img { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 1; }
 .project-media img.is-missing { display: none; }
 .media-fallback {
@@ -449,6 +447,153 @@ a:hover { color: var(--accent-strong); }
   .stat { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 1rem 1.25rem; }
   .hero-actions .btn { flex: 1 1 auto; }
   .rec-list { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   Motion & signature moments
+   ============================================================ */
+
+/* 1. Hero neural-network canvas */
+.hero { isolation: isolate; }
+.hero-net {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%; display: block; pointer-events: none;
+  opacity: 0.85;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to right, rgba(0,0,0,0.35), #000 55%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent), linear-gradient(to right, rgba(0,0,0,0.35), #000 55%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* 2. Decode effect: the real text stays in the DOM, a scrambled copy sits on top */
+.decode { position: relative; display: inline-block; white-space: nowrap; }
+.decode.is-decoding .decode-text { color: transparent; }
+.decode-overlay { position: absolute; left: 0; top: 0; white-space: pre; pointer-events: none; }
+.decode-overlay .is-scrambled { opacity: 0.55; }
+
+/* 3. Stats count-up + inference bar */
+.stat-value { font-variant-numeric: tabular-nums; display: inline-block; }
+.stat-bar {
+  display: block; height: 3px; margin-top: 0.85rem; border-radius: 3px;
+  background: var(--bg-elev-2); overflow: hidden;
+}
+.stat-bar span {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-soft), var(--accent));
+  transform-origin: left; transform: scaleX(1);
+}
+.motion .stat.is-pending .stat-bar span { transform: scaleX(0); }
+.motion .stat.is-counting .stat-bar span { transform: scaleX(1); transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* 4. Grad-CAM before/after */
+.gradcam { margin: 0; padding: clamp(0.75rem, 2vw, 1.25rem); border-bottom: 1px solid var(--border); background: var(--bg-elev-2); }
+.gc-stage {
+  position: relative; border-radius: 10px; overflow: hidden; background: #0f141b;
+  cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.gc-stage:has(.gc-range:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.gc-img { width: 100%; height: auto; display: block; }
+.gc-heat { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.gc-heat img { height: 100%; }
+/* The handle box spans the whole stage and moves with transform (no layout work, no layout shift);
+   its visible line sits on its left edge. */
+.gc-handle {
+  position: absolute; inset: 0; pointer-events: none;
+  transform: translateX(var(--pos));
+}
+.gc-handle::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px;
+  background: #ffffff; box-shadow: 0 0 0 1px rgba(0,0,0,0.25), 0 0 14px rgba(45,212,191,0.8);
+}
+.gc-handle span {
+  position: absolute; top: 50%; left: 0; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+}
+.gc-handle span::before,
+.gc-handle span::after {
+  content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px;
+  border: 5px solid transparent;
+}
+.gc-handle span::before { left: 6px; border-right-color: #0f766e; }
+.gc-handle span::after { right: 6px; border-left-color: #0f766e; }
+.gc-label {
+  position: absolute; top: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.03em; pointer-events: none;
+  background: rgba(11, 15, 20, 0.78); color: #ffffff;
+}
+.gc-label-left { left: 0.6rem; color: #5eead4; }
+.gc-label-right { right: 0.6rem; }
+.gc-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; pointer-events: none;
+}
+.gc-caption { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.75rem; }
+.gc-caption strong { color: var(--text); }
+.gc-cols-narrow { display: none; }
+@media (max-width: 600px) {
+  .gc-cols-wide { display: none; }
+  .gc-cols-narrow { display: inline; }
+}
+
+/* 5. Card tilt + cursor spotlight (desktop only, set up by JS) */
+.tilt { transform-style: preserve-3d; will-change: transform; position: relative; }
+.tilt.is-tilting { transition: transform 0.08s linear, border-color 0.2s; }
+.tilt:not(.is-tilting) { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s; }
+.tilt::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--accent-soft), transparent 45%);
+  opacity: 0; transition: opacity 0.3s;
+}
+.tilt.is-tilting::after { opacity: 1; }
+
+/* Scroll reveal (only elements below the fold at load are hidden) */
+.motion .reveal { opacity: 0; transform: translateY(18px); }
+.motion .reveal.is-in {
+  opacity: 1; transform: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* "Try the model" demo */
+.demo {
+  margin-top: 1.25rem; padding: 1.25rem; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--border));
+  background: var(--bg-elev-2);
+}
+.demo-intro { font-size: 0.9rem; color: var(--text-muted); }
+.demo-samples { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; }
+.demo-sample {
+  display: flex; flex-direction: column; align-items: center; gap: 0.35rem;
+  padding: 0.35rem; border-radius: 10px; cursor: pointer; font: inherit;
+  background: var(--bg-elev); color: var(--text-muted); border: 2px solid var(--border);
+  transition: border-color 0.2s, color 0.2s;
+}
+.demo-sample img { width: 100%; height: auto; border-radius: 6px; }
+.demo-sample span { font-size: 0.72rem; font-weight: 600; text-align: center; line-height: 1.2; }
+.demo-sample:hover { border-color: var(--accent); color: var(--text); }
+.demo-sample[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.demo-sample:disabled { cursor: progress; opacity: 0.7; }
+.demo-status { font-size: 0.9rem; margin: 1rem 0 0; color: var(--text-muted); }
+.demo-status.is-error { color: var(--danger); }
+.demo-result { margin-top: 0.75rem; }
+.demo-pred { margin-bottom: 0.6rem; }
+.demo-pred-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); }
+.demo-pred strong { font-size: 1.2rem; color: var(--accent); margin: 0 0.35rem; }
+.demo-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.demo-bars li { display: grid; grid-template-columns: 8.5rem 1fr 3.5rem; align-items: center; gap: 0.6rem; font-size: 0.8rem; }
+.demo-bars .bar { height: 8px; border-radius: 4px; background: var(--bg-elev); overflow: hidden; }
+.demo-bars .bar span { display: block; height: 100%; background: var(--text-muted); border-radius: inherit; }
+.demo-bars li.is-top .bar span { background: var(--accent); }
+.demo-bars li.is-top { color: var(--text); font-weight: 600; }
+.demo-bars .pct { text-align: right; font-variant-numeric: tabular-nums; }
+.demo-meta { font-size: 0.82rem; color: var(--text-muted); margin: 0.75rem 0 0; }
+@media (max-width: 600px) {
+  .demo-samples { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-bars li { grid-template-columns: 6.5rem 1fr 3rem; }
+}
+@media (max-width: 560px) {
+  .stat { flex-wrap: wrap; }
+  .stat-bar { flex-basis: 100%; margin-top: 0.6rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

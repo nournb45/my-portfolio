@@ -293,7 +293,11 @@ a:hover { color: var(--accent-strong); }
 
 .project-card .my-part { font-size: 0.92rem; }
 .project-card .my-part strong { color: var(--text); }
-.project-media.media-top img { object-position: top; background: #ffffff; }
+.project-media.media-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+.project-media.media-pair a { display: block; min-height: 170px; overflow: hidden; }
+.project-media.media-pair img { object-position: left top; transition: transform 0.25s; }
+.project-media.media-pair a:hover img { transform: scale(1.04); }
+.project-media.media-pair a:focus-visible { outline-offset: -3px; }
 .team-tag {
   display: inline-block; vertical-align: middle; margin-left: 0.35rem;
   font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;

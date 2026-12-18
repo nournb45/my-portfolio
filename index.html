@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nour Nebli | ML engineer in training, open to AI/ML internships</title>
-  <meta name="description" content="Nour Nebli, Software Engineering student at ISIMS (Sfax, Tunisia), building and deploying compact, explainable computer-vision models. Open to AI/ML internships.">
-  <meta name="theme-color" content="#151515">
+  <meta name="description" content="Nour Nebli, Software Engineering student at ISIMS (Sfax, Tunisia), training small, explainable computer-vision models. Open to AI/ML internships.">
+  <meta name="theme-color" content="#F6F0E6">
 
   <!-- Open Graph (LinkedIn preview) -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nour Nebli | ML engineer in training">
-  <meta property="og:description" content="I build and deploy compact, explainable computer-vision models. Steel defect classifier: 99.3% test accuracy, 3.6 ms CPU inference, 8.9 MB. Open to AI/ML internships.">
+  <meta property="og:description" content="I train small, explainable computer-vision models. Steel defect classifier: 99.3% test accuracy, 3.6 ms CPU inference, 8.9 MB. Open to AI/ML internships.">
   <meta property="og:image" content="https://nournb45.github.io/my-portfolio/images/me.jpg">
   <meta property="og:url" content="https://nournb45.github.io/my-portfolio/">
   <meta name="twitter:card" content="summary_large_image">
@@ -18,7 +18,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Work+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="style.css">
 
   <!-- Apply the saved theme before first paint so the page doesn't flash -->
@@ -28,7 +28,7 @@
       if (savedTheme === "light" || savedTheme === "dark") {
         document.documentElement.setAttribute("data-theme", savedTheme);
       }
-    } catch (e) { /* storage blocked: keep the dark default */ }
+    } catch (e) { /* storage blocked: keep the light default */ }
     if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.documentElement.classList.add("motion");
     }
@@ -36,9 +36,11 @@
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 16 16"><path d="M13.5 9.5A5.5 5.5 0 1 1 6.5 2.5a4.5 4.5 0 0 0 7 7z"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
   </svg>
 
   <a class="skip-link" href="#main">Skip to content</a>
@@ -48,83 +50,54 @@
       <a class="brand" href="#about">Nour Nebli</a>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#about"><span class="nav-num">01 —</span> About</a></li>
-        <li><a href="#projects"><span class="nav-num">02 —</span> Projects</a></li>
-        <li><a href="#experience"><span class="nav-num">03 —</span> Experience</a></li>
-        <li><a href="#skills"><span class="nav-num">04 —</span> Skills</a></li>
-        <li><a href="#recommendations"><span class="nav-num">05 —</span> Recommendations</a></li>
-        <li><a href="#contact"><span class="nav-num">06 —</span> Contact</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
 
-      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to light theme">
-        <svg class="ic icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
-        <svg class="ic icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
       <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-        <svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
     </nav>
   </header>
 
   <main id="main">
-    <!-- 01 About: the opening spread -->
-    <section class="section about container" id="about" aria-labelledby="about-title">
-      <div class="about-rule" aria-hidden="true"></div>
-      <p class="sec-num">01 — About</p>
+    <section class="intro container" id="about" aria-labelledby="intro-title">
+      <div class="intro-photo">
+        <img src="images/me.jpg" alt="Portrait of Nour Nebli" width="768" height="1344">
+      </div>
 
-      <div class="about-grid">
-        <figure class="portrait">
-          <div class="portrait-frame">
-            <img src="images/me.jpg" alt="Portrait of Nour Nebli" width="768" height="1344">
-          </div>
-          <figcaption class="mono-caption">Nour Nebli — Sfax, Tunisia, 2026</figcaption>
-        </figure>
-
-        <div>
-          <h1 id="about-title" class="name" data-lines>Nour Nebli</h1>
-          <p class="role" data-lines>ML engineer in training</p>
-          <p class="availability" data-lines><span class="dot" aria-hidden="true">●</span> Open to AI/ML internships — remote or on-site</p>
-
-          <div class="about-copy">
-            <p class="lead" data-lines>I build and deploy compact, explainable computer-vision models.</p>
-            <p class="meta" data-lines>Software Engineering student at ISIMS, Sfax, Tunisia · PyTorch · ONNX · Grad-CAM</p>
-            <div class="annotated">
-              <p data-lines>I’m a Software Engineering student at ISIMS in Sfax, Tunisia, and I’m looking for an AI/ML internship, remote or on-site.</p>
-              <aside class="margin-note" aria-label="Note">
-                <span class="note-line" aria-hidden="true"></span>
-                <span class="note-text">Currently: preparing for my AI internship search</span>
-              </aside>
-            </div>
-            <p data-lines>I’m most interested in computer vision, deep learning and getting models into production. I care about the whole path: training and evaluating a model honestly, explaining what it has learned, testing where it breaks, and making it small and fast enough to run where it’s needed.</p>
-            <p data-lines>During my internship at SBM (summer 2026) I built an AI-assisted inventory platform with an LLM assistant using RAG. My software engineering background (Spring Boot, React, Angular, FastAPI) helps me put models inside real applications.</p>
-            <p class="signature" data-lines>— Nour</p>
-          </div>
-
-          <div class="actions about-actions">
-            <!-- To add a CV button: put nour-nebli-cv.pdf in the repo root and add
-                 <a class="link-arrow" href="nour-nebli-cv.pdf" download>Download CV ↓</a> here -->
-            <a class="btn-primary" href="#projects">See my AI project</a>
-            <a class="link-arrow" href="https://github.com/nournb45" target="_blank" rel="noopener">GitHub&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-            <a class="link-arrow" href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener">LinkedIn&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-          </div>
+      <div class="intro-text">
+        <h1 id="intro-title">Hi, I’m Nour.</h1>
+        <p class="intro-lead">I train small, explainable computer-vision models.</p>
+        <p>I’m a Software Engineering student at ISIMS in Sfax, Tunisia, and I’m looking for an AI/ML internship, remote or on-site.</p>
+        <p>I’m most interested in computer vision, deep learning and getting models into production. I care about the whole path: training and evaluating a model honestly, explaining what it has learned, testing where it breaks, and making it small and fast enough to run where it’s needed.</p>
+        <p>During my internship at SBM (summer 2026) I built an AI-assisted inventory platform with an LLM assistant using RAG. My software engineering background (Spring Boot, React, Angular, FastAPI) helps me put models inside real applications.</p>
+        <p class="availability">Open to AI/ML internships, remote or on-site</p>
+        <div class="intro-actions">
+          <a class="btn btn-solid" href="#projects">See my projects</a>
+          <a class="icon-link" href="https://github.com/nournb45" target="_blank" rel="noopener" aria-label="GitHub (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+          <a class="icon-link" href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in a new tab)"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
         </div>
       </div>
     </section>
 
-    <!-- 02 Projects -->
-    <section class="section container" id="projects" aria-labelledby="projects-title">
-      <div class="section-grid">
-        <header class="section-aside">
-          <h2 id="projects-title"><span class="sec-num">02</span> Projects</h2>
-          <p class="aside-note">My main AI project first, then team and side projects.</p>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="projects-title">Projects</h2>
+          <p>My main AI project first, then team and side projects.</p>
         </header>
 
-        <div class="section-body">
-          <article class="feature" aria-labelledby="steel-title">
-            <h3 id="steel-title">Steel defect inspection</h3>
-            <p class="lead">A six-class steel surface defect classifier (NEU dataset) that is accurate, fast on a CPU and explainable.</p>
-
-            <figure class="figure">
+        <div class="project-grid">
+          <article class="card card-featured" aria-labelledby="steel-title">
+            <figure class="card-media gradcam">
               <div class="gc-stage" style="--pos: 50%">
                 <picture>
                   <source media="(max-width: 600px)" srcset="images/steel-plain-narrow.jpg" width="616" height="824">
@@ -139,291 +112,268 @@
                 <span class="gc-label gc-label-right" aria-hidden="true">Input image</span>
                 <input class="gc-range" type="range" min="0" max="100" value="50" step="1" aria-label="Grad-CAM reveal: percentage of the image showing the heatmap">
               </div>
-              <figcaption class="mono-caption">
-                <span class="fig-num">Fig. 1 —</span> Grad-CAM heatmaps, MobileNetV2, two test images per class.
-                See what the model sees: drag across the images, or focus the slider and use the arrow keys, to reveal the heatmap.
-                The model classifies all twelve correctly.
+              <figcaption>
+                See what the model sees: drag across the images, or focus the slider and use the arrow keys, to reveal the Grad-CAM heatmap.
+                Twelve test images, two per class; the model classifies all twelve correctly.
                 <span class="gc-cols-wide">Columns, left to right: crazing, inclusion, patches, pitted surface, rolled-in scale, scratches.</span>
                 <span class="gc-cols-narrow">Top two rows, left to right: crazing, inclusion, patches. Bottom two rows: pitted surface, rolled-in scale, scratches.</span>
               </figcaption>
             </figure>
 
-            <div class="feature-body">
-              <div class="feature-main">
-                <h4>Problem</h4>
-                <p>Classify surface defects on hot-rolled steel into six classes from the NEU dataset, with a model small and fast enough to run on ordinary CPU hardware.</p>
-                <h4>Approach</h4>
-                <p>Transfer learning with MobileNetV2, compared against ResNet18. I checked for data leakage, used Grad-CAM to see what the model looks at, ran robustness tests and exported to ONNX for CPU inference.</p>
-                <h4>What I learned</h4>
-                <ul class="plain-list">
-                  <li>A high test score is not the whole story: robustness tests exposed a big drop under blur, so I documented a plan to fix it.</li>
-                  <li>Checking for data leakage comes before trusting any metric.</li>
-                  <li>Grad-CAM is a quick way to confirm the model looks at the defect, not the background.</li>
-                  <li>Latency and size have to be measured on the target hardware, not assumed.</li>
-                </ul>
+            <div class="card-body">
+              <h3 id="steel-title">Steel defect inspection</h3>
+              <p>A six-class steel surface defect classifier (NEU dataset) that is accurate, fast on a CPU and explainable.</p>
+
+              <ul class="stats">
+                <li><strong>99.3%</strong> test accuracy</li>
+                <li><strong>3.6&nbsp;ms</strong> per image, laptop CPU (ONNX Runtime)</li>
+                <li><strong>8.9&nbsp;MB</strong> model size</li>
+              </ul>
+              <p class="note">40% accuracy under mild blur: weakness found, fix planned.</p>
+              <p class="tech">PyTorch · Transfer learning · ONNX · Grad-CAM · Computer vision · Robustness</p>
+
+              <div class="card-actions">
+                <a class="arrow-link" href="https://github.com/nournb45/steel-defect-inspection" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <button class="btn btn-outline" type="button" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">Try the model in your browser</button>
               </div>
 
-              <div class="feature-side">
-                <table class="results">
-                  <caption class="mono-caption"><span class="fig-num">Table 1 —</span> Results</caption>
-                  <tbody>
-                    <tr><th scope="row">Test accuracy</th><td>99.3%</td></tr>
-                    <tr><th scope="row">CPU latency <span class="cell-note">laptop CPU, ONNX Runtime</span></th><td>3.6&nbsp;ms/image</td></tr>
-                    <tr><th scope="row">Model size</th><td>8.9&nbsp;MB</td></tr>
-                    <tr><th scope="row">Accuracy under mild blur <span class="cell-note">weakness found, fix planned</span></th><td>40%</td></tr>
-                  </tbody>
-                </table>
-                <ul class="tags" aria-label="Technologies">
-                  <li>PyTorch</li><li>Transfer learning</li><li>ONNX</li><li>Grad-CAM</li><li>Computer vision</li><li>Robustness</li>
-                </ul>
-                <div class="actions">
-                  <a class="link-arrow" href="https://github.com/nournb45/steel-defect-inspection" target="_blank" rel="noopener">steel-defect-inspection on GitHub&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-                  <button class="text-btn" type="button" id="demo-toggle" aria-expanded="false" aria-controls="demo-panel">Try the model in your browser</button>
+              <details class="more">
+                <summary>How I built it</summary>
+                <div class="more-body">
+                  <h4>Problem</h4>
+                  <p>Classify surface defects on hot-rolled steel into six classes from the NEU dataset, with a model small and fast enough to run on ordinary CPU hardware.</p>
+                  <h4>Approach</h4>
+                  <p>Transfer learning with MobileNetV2, compared against ResNet18. I checked for data leakage, used Grad-CAM to see what the model looks at, ran robustness tests and exported to ONNX for CPU inference.</p>
+                  <h4>What I learned</h4>
+                  <ul>
+                    <li>A high test score is not the whole story: robustness tests exposed a big drop under blur, so I documented a plan to fix it.</li>
+                    <li>Checking for data leakage comes before trusting any metric.</li>
+                    <li>Grad-CAM is a quick way to confirm the model looks at the defect, not the background.</li>
+                    <li>Latency and size have to be measured on the target hardware, not assumed.</li>
+                  </ul>
+                </div>
+              </details>
+
+              <div class="demo" id="demo-panel" hidden>
+                <p>This runs the real MobileNetV2 ONNX model in your browser with ONNX Runtime Web. Pick a test image: nothing is uploaded. The first run downloads about 12&nbsp;MB (model and runtime).</p>
+                <div class="demo-samples" role="group" aria-label="Test images, one per defect class">
+                  <button type="button" class="demo-sample" data-src="models/samples/crazing.png" data-true="crazing" aria-pressed="false"><img src="models/samples/crazing.png" alt="" width="224" height="224" loading="lazy"><span>crazing</span></button>
+                  <button type="button" class="demo-sample" data-src="models/samples/inclusion.png" data-true="inclusion" aria-pressed="false"><img src="models/samples/inclusion.png" alt="" width="224" height="224" loading="lazy"><span>inclusion</span></button>
+                  <button type="button" class="demo-sample" data-src="models/samples/patches.png" data-true="patches" aria-pressed="false"><img src="models/samples/patches.png" alt="" width="224" height="224" loading="lazy"><span>patches</span></button>
+                  <button type="button" class="demo-sample" data-src="models/samples/pitted-surface.png" data-true="pitted surface" aria-pressed="false"><img src="models/samples/pitted-surface.png" alt="" width="224" height="224" loading="lazy"><span>pitted surface</span></button>
+                  <button type="button" class="demo-sample" data-src="models/samples/rolled-in-scale.png" data-true="rolled-in scale" aria-pressed="false"><img src="models/samples/rolled-in-scale.png" alt="" width="224" height="224" loading="lazy"><span>rolled-in scale</span></button>
+                  <button type="button" class="demo-sample" data-src="models/samples/scratches.png" data-true="scratches" aria-pressed="false"><img src="models/samples/scratches.png" alt="" width="224" height="224" loading="lazy"><span>scratches</span></button>
+                </div>
+                <p class="demo-status" id="demo-status" role="status" aria-live="polite">Pick an image to run the model.</p>
+                <div id="demo-result" hidden>
+                  <p class="demo-pred"><span>Prediction</span> <strong id="demo-pred"></strong> <span id="demo-conf"></span></p>
+                  <ul class="demo-bars" id="demo-bars" aria-label="Probability for each class"></ul>
+                  <p class="demo-meta" id="demo-meta"></p>
                 </div>
               </div>
             </div>
-
-            <div class="demo" id="demo-panel" hidden>
-              <p class="demo-intro">This runs the real MobileNetV2 ONNX model in your browser with ONNX Runtime Web. Pick a test image: nothing is uploaded. The first run downloads about 12&nbsp;MB (model and runtime).</p>
-              <div class="demo-samples" role="group" aria-label="Test images, one per defect class">
-                <button type="button" class="demo-sample" data-src="models/samples/crazing.png" data-true="crazing" aria-pressed="false"><img src="models/samples/crazing.png" alt="" width="224" height="224" loading="lazy"><span>crazing</span></button>
-                <button type="button" class="demo-sample" data-src="models/samples/inclusion.png" data-true="inclusion" aria-pressed="false"><img src="models/samples/inclusion.png" alt="" width="224" height="224" loading="lazy"><span>inclusion</span></button>
-                <button type="button" class="demo-sample" data-src="models/samples/patches.png" data-true="patches" aria-pressed="false"><img src="models/samples/patches.png" alt="" width="224" height="224" loading="lazy"><span>patches</span></button>
-                <button type="button" class="demo-sample" data-src="models/samples/pitted-surface.png" data-true="pitted surface" aria-pressed="false"><img src="models/samples/pitted-surface.png" alt="" width="224" height="224" loading="lazy"><span>pitted surface</span></button>
-                <button type="button" class="demo-sample" data-src="models/samples/rolled-in-scale.png" data-true="rolled-in scale" aria-pressed="false"><img src="models/samples/rolled-in-scale.png" alt="" width="224" height="224" loading="lazy"><span>rolled-in scale</span></button>
-                <button type="button" class="demo-sample" data-src="models/samples/scratches.png" data-true="scratches" aria-pressed="false"><img src="models/samples/scratches.png" alt="" width="224" height="224" loading="lazy"><span>scratches</span></button>
-              </div>
-              <p class="demo-status" id="demo-status" role="status" aria-live="polite">Pick an image to run the model.</p>
-              <div class="demo-result" id="demo-result" hidden>
-                <p class="demo-pred"><span class="demo-pred-label">Prediction</span> <strong id="demo-pred"></strong> <span id="demo-conf"></span></p>
-                <ul class="demo-bars" id="demo-bars" aria-label="Probability for each class"></ul>
-                <p class="demo-meta" id="demo-meta"></p>
-              </div>
-            </div>
           </article>
 
-          <p class="next-project">Next AI project — coming soon</p>
-
-          <h3 class="sub-title">Other projects</h3>
-          <ul class="project-list">
-            <li class="project-item">
-              <a class="thumb" href="images/oliveconnect-full.jpg" target="_blank" rel="noopener">
-                <img src="images/oliveconnect.jpg" alt="OliveConnect home page: an olive cooperative in Sfax, with 18 member orchards, 3 partner mills and 40.6 t harvested this season" loading="lazy" width="1000" height="469">
-                <span class="visually-hidden">Open the full-page screenshot (opens in a new tab)</span>
-              </a>
-              <div class="project-text">
-                <h4>OliveConnect <span class="mono-meta">Team project</span></h4>
-                <p>A platform for an olive cooperative in Sfax that manages the harvest from orchard to oil mill: harvest requests, collection rounds, mill receptions and real-time notifications.</p>
-                <p class="my-part"><strong>My part:</strong> the resources and logistics module (workers, equipment, tractors, bins, mills and receptions), the admin and user statistics dashboards, harvest tracking for admins, Redis caching with a database fallback, and the UML use-case diagrams.</p>
-                <ul class="tags" aria-label="Technologies">
-                  <li>Spring Boot</li><li>Angular</li><li>Cassandra</li><li>Redis</li><li>JWT</li>
-                </ul>
-                <a class="link-arrow" href="https://github.com/eyadammak2002/OliveConnect" target="_blank" rel="noopener">OliveConnect on GitHub&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </div>
-            </li>
-
-            <li class="project-item">
-              <div class="thumb">
-                <img src="images/netlens.jpg" alt="NetLens home dashboard showing proxy requests, bytes transferred and cache hit rates" loading="lazy" width="1000" height="562">
-              </div>
-              <div class="project-text">
-                <h4>NetLens</h4>
-                <p>An educational web browser that visualises DNS, HTTP, cache, proxy and cookies.</p>
-                <ul class="tags" aria-label="Technologies">
-                  <li>TypeScript</li><li>Networking</li>
-                </ul>
-                <a class="link-arrow" href="https://github.com/nournb45/netlens" target="_blank" rel="noopener">netlens on GitHub&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </div>
-            </li>
-
-            <li class="project-item">
-              <div class="thumb thumb--pair">
-                <a href="images/calma-home.jpg" target="_blank" rel="noopener">
-                  <img src="images/calma-home.jpg" alt="Calma WorkSpace home page: coworking and meeting rooms in Tunis, with a Book a room button" loading="lazy" width="762" height="428">
-                  <span class="visually-hidden">Open the home page screenshot (opens in a new tab)</span>
-                </a>
-                <a href="images/calma-rooms.jpg" target="_blank" rel="noopener">
-                  <img src="images/calma-rooms.jpg" alt="Calma WorkSpace manager dashboard for managing rooms, with filters and room cards" loading="lazy" width="772" height="372">
-                  <span class="visually-hidden">Open the dashboard screenshot (opens in a new tab)</span>
-                </a>
-              </div>
-              <div class="project-text">
-                <h4>Calma WorkSpace <span class="mono-meta">Team project</span></h4>
-                <p>A booking platform for coworking and study rooms, with roles for members, parents and managers, and parental approval for secondary-school students.</p>
-                <p class="my-part"><strong>My part:</strong> the booking flow: searching available rooms, choosing a time slot, booking a room and the “My bookings” page. I also drew the UML sequence diagrams (PlantUML) for the sprint’s user stories.</p>
-                <ul class="tags" aria-label="Technologies">
-                  <li>Spring Boot</li><li>Angular</li><li>MySQL</li><li>UML</li>
-                </ul>
-                <a class="link-arrow" href="https://github.com/eyadammak2002/calma-workspace" target="_blank" rel="noopener">calma-workspace on GitHub&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Experience -->
-    <section class="section container" id="experience" aria-labelledby="experience-title">
-      <div class="section-grid">
-        <header class="section-aside">
-          <h2 id="experience-title"><span class="sec-num">03</span> Experience</h2>
-        </header>
-
-        <div class="section-body">
-          <article class="entry" aria-labelledby="sbm-title">
-            <p class="entry-date"><time datetime="2026-07-01">Jul 2026</time> – <time datetime="2026-08-31">Aug 2026</time></p>
-            <div class="entry-body">
-              <h3 id="sbm-title">Software development intern · SBM</h3>
-              <p class="entry-sub">AI-assisted spare-parts and inventory platform for a plant’s maintenance system (GMAO)</p>
-              <ul class="plain-list">
-                <li><strong>AI assistant:</strong> combined local (Ollama) and cloud (Groq) language models with retrieval-augmented generation (RAG) and Server-Sent Events streaming, so maintenance teams can ask about stock levels and maintenance indicators in natural language.</li>
-                <li>Built a scheduled sync service from the production SQL Server GMAO database to a local MySQL mirror (Spring Boot, Spring Data JPA), keeping stock records consistent without slowing production.</li>
-                <li>Added QR-code scanning for spare-part check-outs on technician terminals, and real-time alerts for stock shortages, low inventory and missing maintenance documents.</li>
-                <li>Secured the REST API with Spring Security (JWT) and built the React 18 / Vite / Tailwind CSS front end.</li>
-                <li>The company asked for the application to be deployed to production.</li>
-              </ul>
-              <ul class="tags" aria-label="Technologies">
-                <li>LLMs</li><li>RAG</li><li>Ollama</li><li>Groq</li><li>Spring Boot</li><li>React</li><li>MySQL</li><li>SQL Server</li>
-              </ul>
-            </div>
-          </article>
-
-          <figure class="figure">
-            <a href="images/sbm-architecture.jpg" target="_blank" rel="noopener">
-              <img src="images/sbm-architecture.jpg" alt="System architecture: React front end, Spring Boot back end, GMAO SQL Server to MySQL sync, and a RAG assistant on Ollama or Groq." loading="lazy" width="1280" height="912">
+          <article class="card" aria-labelledby="sbm-card-title">
+            <a class="card-media" href="images/sbm-architecture.jpg" target="_blank" rel="noopener">
+              <img src="images/sbm-architecture.jpg" alt="System architecture: React front end, Spring Boot back end, GMAO SQL Server to MySQL sync, and a RAG assistant on Ollama or Groq." width="1280" height="912" loading="lazy">
               <span class="visually-hidden">Open the architecture diagram full size (opens in a new tab)</span>
             </a>
-            <figcaption class="mono-caption"><span class="fig-num">Fig. 2 —</span> System architecture, SBM internship. React front end, Spring Boot back end, GMAO-to-MySQL sync and the RAG assistant. Select it to enlarge. If GMAO is offline, the app keeps working on the local MySQL.</figcaption>
+            <div class="card-body">
+              <h3 id="sbm-card-title">AI-assisted inventory platform <span class="label">Internship · SBM</span></h3>
+              <p>AI-assisted spare-parts and inventory platform for a plant’s maintenance system (GMAO), with an LLM assistant using RAG.</p>
+              <p class="tech">LLMs · RAG · Ollama · Groq · Spring Boot · React · MySQL · SQL Server</p>
+              <a class="arrow-link" href="#experience">Read more&nbsp;→</a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="olive-title">
+            <a class="card-media" href="images/oliveconnect-full.jpg" target="_blank" rel="noopener">
+              <img src="images/oliveconnect.jpg" alt="OliveConnect home page: an olive cooperative in Sfax, with 18 member orchards, 3 partner mills and 40.6 t harvested this season" width="1000" height="469" loading="lazy">
+              <span class="visually-hidden">Open the full-page screenshot (opens in a new tab)</span>
+            </a>
+            <div class="card-body">
+              <h3 id="olive-title">OliveConnect <span class="label">Team project</span></h3>
+              <p>A platform for an olive cooperative in Sfax that manages the harvest from orchard to oil mill: harvest requests, collection rounds, mill receptions and real-time notifications.</p>
+              <p class="my-part"><strong>My part:</strong> the resources and logistics module (workers, equipment, tractors, bins, mills and receptions), the admin and user statistics dashboards, harvest tracking for admins, Redis caching with a database fallback, and the UML use-case diagrams.</p>
+              <p class="tech">Spring Boot · Angular · Cassandra · Redis · JWT</p>
+              <a class="arrow-link" href="https://github.com/eyadammak2002/OliveConnect" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="netlens-title">
+            <div class="card-media">
+              <img src="images/netlens.jpg" alt="NetLens home dashboard showing proxy requests, bytes transferred and cache hit rates" width="1000" height="562" loading="lazy">
+            </div>
+            <div class="card-body">
+              <h3 id="netlens-title">NetLens</h3>
+              <p>An educational web browser that visualises DNS, HTTP, cache, proxy and cookies.</p>
+              <p class="tech">TypeScript · Networking</p>
+              <a class="arrow-link" href="https://github.com/nournb45/netlens" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
+            </div>
+          </article>
+
+          <article class="card" aria-labelledby="calma-title">
+            <a class="card-media" href="images/calma-home.jpg" target="_blank" rel="noopener">
+              <img src="images/calma-home.jpg" alt="Calma WorkSpace home page: coworking and meeting rooms in Tunis, with a Book a room button" width="762" height="428" loading="lazy">
+              <span class="visually-hidden">Open the home page screenshot (opens in a new tab)</span>
+            </a>
+            <div class="card-body">
+              <h3 id="calma-title">Calma WorkSpace <span class="label">Team project</span></h3>
+              <p>A booking platform for coworking and study rooms, with roles for members, parents and managers, and parental approval for secondary-school students.</p>
+              <p class="my-part"><strong>My part:</strong> the booking flow: searching available rooms, choosing a time slot, booking a room and the “My bookings” page. I also drew the UML sequence diagrams (PlantUML) for the sprint’s user stories.</p>
+              <p class="tech">Spring Boot · Angular · MySQL · UML</p>
+              <div class="card-actions">
+                <a class="arrow-link" href="https://github.com/eyadammak2002/calma-workspace" target="_blank" rel="noopener">View code&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="arrow-link" href="images/calma-rooms.jpg" target="_blank" rel="noopener">Manager dashboard screenshot&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <p class="next">Next AI project: coming soon.</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="experience-title">Experience</h2>
+        </header>
+
+        <article class="card card-experience" aria-labelledby="sbm-title">
+          <div class="card-body">
+            <div class="experience-head">
+              <div>
+                <h3 id="sbm-title">Software development intern · SBM</h3>
+                <p class="experience-sub">AI-assisted spare-parts and inventory platform for a plant’s maintenance system (GMAO)</p>
+              </div>
+              <p class="dates"><time datetime="2026-07-01">Jul 2026</time> – <time datetime="2026-08-31">Aug 2026</time></p>
+            </div>
+            <ul class="bullets">
+              <li><strong>AI assistant:</strong> combined local (Ollama) and cloud (Groq) language models with retrieval-augmented generation (RAG) and Server-Sent Events streaming, so maintenance teams can ask about stock levels and maintenance indicators in natural language.</li>
+              <li>Built a scheduled sync service from the production SQL Server GMAO database to a local MySQL mirror (Spring Boot, Spring Data JPA), keeping stock records consistent without slowing production.</li>
+              <li>Added QR-code scanning for spare-part check-outs on technician terminals, and real-time alerts for stock shortages, low inventory and missing maintenance documents.</li>
+              <li>Secured the REST API with Spring Security (JWT) and built the React 18 / Vite / Tailwind CSS front end.</li>
+              <li>The company asked for the application to be deployed to production.</li>
+            </ul>
+            <p class="tech">LLMs · RAG · Ollama · Groq · Spring Boot · React · MySQL · SQL Server</p>
+          </div>
+          <figure class="experience-figure">
+            <a class="frame" href="images/sbm-architecture.jpg" target="_blank" rel="noopener">
+              <img src="images/sbm-architecture.jpg" alt="System architecture: React front end, Spring Boot back end, GMAO SQL Server to MySQL sync, and a RAG assistant on Ollama or Groq." width="1280" height="912" loading="lazy">
+              <span class="visually-hidden">Open the architecture diagram full size (opens in a new tab)</span>
+            </a>
+            <figcaption>System architecture I worked on: React front end, Spring Boot back end, GMAO-to-MySQL sync and the RAG assistant. Select it to enlarge. If GMAO is offline, the app keeps working on the local MySQL.</figcaption>
           </figure>
-        </div>
+        </article>
       </div>
     </section>
 
-    <!-- 04 Skills -->
-    <section class="section container" id="skills" aria-labelledby="skills-title">
-      <div class="section-grid">
-        <header class="section-aside">
-          <h2 id="skills-title"><span class="sec-num">04</span> Skills</h2>
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="skills-title">Skills</h2>
         </header>
 
-        <div class="section-body">
-          <div class="skill-groups">
-            <div class="skill-group">
-              <h3>AI and machine learning</h3>
-              <ul class="tags">
-                <li>Python</li><li>PyTorch</li><li>torchvision</li><li>Transfer learning</li><li>CNNs (ResNet, MobileNetV2)</li>
-                <li>Model evaluation (accuracy, macro-F1, confusion matrices)</li><li>Explainability (Grad-CAM)</li><li>Robustness testing</li>
-                <li>ONNX / ONNX Runtime</li><li>Mixed-precision GPU training</li><li>pandas</li><li>NumPy</li><li>LLM integration (Ollama, Groq)</li><li>RAG</li>
-              </ul>
-            </div>
-            <div class="skill-group">
-              <h3>Engineering</h3>
-              <ul class="tags">
-                <li>Java 17</li><li>Spring Boot</li><li>Spring Security (JWT)</li><li>FastAPI</li><li>React</li><li>Angular</li><li>TypeScript</li>
-                <li>MySQL</li><li>SQL Server</li><li>Cassandra</li><li>Redis</li><li>Git</li>
-              </ul>
-            </div>
+        <div class="skills">
+          <div class="skill-list">
+            <h3>AI &amp; machine learning</h3>
+            <ul class="tags">
+              <li>Python</li><li>PyTorch</li><li>torchvision</li><li>Transfer learning</li><li>CNNs (ResNet, MobileNetV2)</li>
+              <li>Model evaluation (accuracy, macro-F1, confusion matrices)</li><li>Explainability (Grad-CAM)</li><li>Robustness testing</li>
+              <li>ONNX / ONNX Runtime</li><li>Mixed-precision GPU training</li><li>pandas</li><li>NumPy</li><li>LLM integration (Ollama, Groq)</li><li>RAG</li>
+            </ul>
+          </div>
+          <div class="skill-list">
+            <h3>Engineering</h3>
+            <ul class="tags">
+              <li>Java 17</li><li>Spring Boot</li><li>Spring Security (JWT)</li><li>FastAPI</li><li>React</li><li>Angular</li><li>TypeScript</li>
+              <li>MySQL</li><li>SQL Server</li><li>Cassandra</li><li>Redis</li><li>Git</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="learning"><strong>What I’m learning next:</strong> going deeper with LLMs and RAG, model robustness and MLOps.</p>
+      </div>
+    </section>
+
+    <section class="section section-deep" id="recommendations" aria-labelledby="rec-title">
+      <div class="container">
+        <header class="section-head">
+          <h2 id="rec-title">Recommendations</h2>
+        </header>
+
+        <p id="rec-status" class="rec-status" role="status" aria-live="polite">Loading recommendations…</p>
+        <div id="rec-empty" class="empty" hidden>
+          <h3>No recommendations yet</h3>
+          <p>Be the first to leave a recommendation.</p>
+          <a class="arrow-link" href="#rec-name">Write one&nbsp;→</a>
+        </div>
+        <div id="rec-list" class="rec-list"></div>
+
+        <form id="rec-form" class="card rec-form" novalidate aria-labelledby="rec-form-title">
+          <h3 id="rec-form-title">Leave a recommendation</h3>
+          <p class="form-hint">If we’ve worked or studied together, I’d be grateful for a few words. Recommendations appear after I approve them.</p>
+
+          <div class="field">
+            <label for="rec-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="rec-name" name="name" type="text" required maxlength="80" autocomplete="name" aria-describedby="rec-name-error">
+            <p class="field-error" id="rec-name-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="rec-role">Role or relationship</label>
+            <input id="rec-role" name="role" type="text" maxlength="100" aria-describedby="rec-role-help rec-role-error">
+            <p class="helper" id="rec-role-help">For example, teammate at ISIMS</p>
+            <p class="field-error" id="rec-role-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="rec-linkedin">LinkedIn profile link</label>
+            <input id="rec-linkedin" name="linkedin_url" type="url" maxlength="200" autocomplete="url" aria-describedby="rec-linkedin-help rec-linkedin-error">
+            <p class="helper" id="rec-linkedin-help">Optional. Starts with https://www.linkedin.com/</p>
+            <p class="field-error" id="rec-linkedin-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="rec-message">Message <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="rec-message" name="message" rows="5" required minlength="20" maxlength="600" aria-describedby="rec-count rec-message-error"></textarea>
+            <p id="rec-count" class="helper">0 / 600 characters (minimum 20)</p>
+            <p class="field-error" id="rec-message-error" hidden></p>
           </div>
 
-          <h3 class="sub-title">What I’m learning next</h3>
-          <ul class="learning">
-            <li>Going deeper with LLMs and RAG</li>
-            <li>Model robustness</li>
-            <li>MLOps</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Recommendations -->
-    <section class="section container" id="recommendations" aria-labelledby="rec-title">
-      <div class="section-grid">
-        <header class="section-aside">
-          <h2 id="rec-title"><span class="sec-num">05</span> Recommendations</h2>
-        </header>
-
-        <div class="section-body">
-          <div>
-            <p id="rec-status" class="rec-status" role="status" aria-live="polite">Loading recommendations…</p>
-            <div id="rec-empty" class="empty" hidden>
-              <h3>No recommendations yet</h3>
-              <p>Be the first to leave a recommendation.</p>
-              <a class="link-arrow" href="#rec-name">Write one&nbsp;→</a>
-            </div>
-            <div id="rec-list" class="rec-list"></div>
+          <!-- Honeypot: hidden from people, bots tend to fill it in -->
+          <div class="hp" aria-hidden="true">
+            <label for="rec-website">Website</label>
+            <input id="rec-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <form id="rec-form" class="rec-form" novalidate aria-labelledby="rec-form-title">
-            <h3 id="rec-form-title">Leave a recommendation</h3>
-            <p class="form-hint">If we’ve worked or studied together, I’d be grateful for a few words. Recommendations appear after I approve them.</p>
-
-            <div class="field">
-              <label for="rec-name">Name <span class="req" aria-hidden="true">*</span></label>
-              <input id="rec-name" name="name" type="text" required maxlength="80" autocomplete="name" aria-describedby="rec-name-error">
-              <p class="field-error" id="rec-name-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="rec-role">Role or relationship</label>
-              <input id="rec-role" name="role" type="text" maxlength="100" aria-describedby="rec-role-help rec-role-error">
-              <p class="helper" id="rec-role-help">For example, teammate at ISIMS</p>
-              <p class="field-error" id="rec-role-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="rec-linkedin">LinkedIn profile link</label>
-              <input id="rec-linkedin" name="linkedin_url" type="url" maxlength="200" autocomplete="url" aria-describedby="rec-linkedin-help rec-linkedin-error">
-              <p class="helper" id="rec-linkedin-help">Optional. Starts with https://www.linkedin.com/</p>
-              <p class="field-error" id="rec-linkedin-error" hidden></p>
-            </div>
-            <div class="field">
-              <label for="rec-message">Message <span class="req" aria-hidden="true">*</span></label>
-              <textarea id="rec-message" name="message" rows="5" required minlength="20" maxlength="600" aria-describedby="rec-count rec-message-error"></textarea>
-              <p id="rec-count" class="helper">0 / 600 characters (minimum 20)</p>
-              <p class="field-error" id="rec-message-error" hidden></p>
-            </div>
-
-            <!-- Honeypot: hidden from people, bots tend to fill it in -->
-            <div class="hp" aria-hidden="true">
-              <label for="rec-website">Website</label>
-              <input id="rec-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-
-            <button id="rec-submit" class="btn-primary" type="submit">Send recommendation</button>
-            <p id="rec-feedback" class="form-msg" role="status" aria-live="polite" hidden></p>
-          </form>
-        </div>
+          <button id="rec-submit" class="btn btn-solid" type="submit">Send recommendation</button>
+          <p id="rec-feedback" class="form-msg" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
 
-    <!-- 06 Contact -->
-    <section class="section container" id="contact" aria-labelledby="contact-title">
-      <div class="section-grid">
-        <header class="section-aside">
-          <h2 id="contact-title"><span class="sec-num">06</span> Contact</h2>
-        </header>
-
-        <div class="section-body">
-          <p class="contact-intro">If you’re hiring an AI/ML intern, I’d love to hear from you.</p>
-          <ul class="contact-links">
-            <li><span class="mono-meta">Email</span> <a href="mailto:nournebli666@gmail.com">nournebli666@gmail.com</a></li>
-            <li><span class="mono-meta">LinkedIn</span> <a class="link-arrow" href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener">Nour Nebli&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            <li><span class="mono-meta">GitHub</span> <a class="link-arrow" href="https://github.com/nournb45" target="_blank" rel="noopener">nournb45&nbsp;→<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          </ul>
-        </div>
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <h2 id="contact-title">Contact</h2>
+        <p class="contact-intro">Looking for an AI/ML intern? I’d love to hear from you.</p>
+        <ul class="contact-links">
+          <li><span>Email</span> <a href="mailto:nournebli666@gmail.com">nournebli666@gmail.com</a></li>
+          <li><span>LinkedIn</span> <a href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener">Nour Nebli<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><span>GitHub</span> <a href="https://github.com/nournb45" target="_blank" rel="noopener">nournb45<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>Nour Nebli · Sfax, Tunisia · last updated Dec 2026</p>
-      <a href="#about">Back to top&nbsp;↑</a>
+    <div class="container">
+      <p>© 2026 Nour Nebli · Sfax, Tunisia</p>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
   <script src="script.js"></script>
-  <script src="intro.js"></script>
   <script src="gradcam.js"></script>
   <script src="demo.js"></script>
 </body>

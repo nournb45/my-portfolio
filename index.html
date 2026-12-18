@@ -1,118 +1,290 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <title>NOUR NEBLI portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nour Nebli | ML Engineer in Training, Open to AI/ML Internships</title>
+  <meta name="description" content="Nour Nebli, Software Engineering student at ISIMS (Sfax, Tunisia), building and deploying compact, explainable computer-vision models. Open to AI/ML internships.">
+  <meta name="theme-color" content="#0b0f14">
+
+  <!-- Open Graph (LinkedIn preview) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nour Nebli | ML Engineer in Training">
+  <meta property="og:description" content="I build and deploy compact, explainable computer-vision models. Steel defect classifier: 99.3% test accuracy, 3.6 ms CPU inference, 8.9 MB. Open to AI/ML internships.">
+  <meta property="og:image" content="https://nournb45.github.io/my-portfolio/images/me.jpg">
+  <meta property="og:url" content="https://nournb45.github.io/my-portfolio/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Apply the saved theme before first paint (avoids a flash) -->
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) { /* storage blocked: keep dark default */ }
+  </script>
 </head>
 <body>
-    <header id="home">
-        <nav class="nav_bar">
-            <div class="profile_name">
-                <h1>Nour Nebli</h1>
-                <p>
-                    <img src="images/mail.png" alt="email icon">
-                    nournebli666@gmail.com
-                </p>
-                <p>
-                    <img src="images/phone.png" alt="phone icon">
-                    +216 56 565 656
-                </p>
-            </div>
-            <div class="menu">
-                <a href="#aboutme">About me  |  </a>
-                <a href="#skills1">  Skills  |  </a>
-                <a href="#projects">  Projects  |  </a>
-                <a href="#recommendations">  Recommendations</a>
-            </div>
-        </nav>
-    </header>
-    <section id="aboutme">
-        <img src="images/me.jpg">
-        <div class="aboutme-text">
-        <h2>Hi, I'm Nour!</h2><br>
-        <p>I’m a software engineering student who loves creating, learning, and experimenting with new ideas. 
-        I enjoy working on projects that challenge me and help me grow, while having fun along the way.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a class="brand" href="#top">Nour<span class="accent">.</span>Nebli</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span class="sr-only">Menu</span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#recommendations">Recommendations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="badge"><span class="dot" aria-hidden="true"></span> Open to AI/ML internships · remote or on-site</p>
+        <h1 id="hero-title">Nour Nebli<span class="hero-role">ML engineer in training</span></h1>
+        <p class="hero-pitch">I build and deploy compact, explainable computer-vision models.</p>
+        <p class="hero-sub">Software Engineering student at ISIMS, Sfax, Tunisia · PyTorch · ONNX · Grad-CAM</p>
+        <div class="hero-actions">
+          <!-- Download CV: uncomment once nour-nebli-cv.pdf is in the repo root
+          <a class="btn btn-primary" href="nour-nebli-cv.pdf" download>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Download CV
+          </a>
+          -->
+          <a class="btn btn-primary" href="#projects">See my AI project</a>
+          <a class="btn btn-ghost" href="https://github.com/nournb45" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+      </div>
     </section>
-    <div id="skills1">
-    <h1 id="skillsh1" >Skills</h1>
-    <section id="skills">
-    
-     
-        <fieldset class="skill">
-            <img src="images/html.png" width="50px" height="45px">
-            <h5>HTML </h5><br>
-            <p>2 years</p>
-        </fieldset>
-         <fieldset class="skill">
-            <img src="images/java.png" width="50px" height="45px">
-            <h5>JAVA </h5><br>
-            <p>2 years</p>
-        </fieldset>
-         <fieldset class="skill">
-            <img src="images/python.png" width="50px" height="45px">
-            <h5>PYTHON</h5><br>
-            <p>3 years</p>
-        </fieldset>
-         <fieldset class="skill">
-            <img src="images/sql.png" width="50px" height="45px">
-            <h5>SQL</h5><br>
-            <p>2 years</p>
-        </fieldset>
-        </div></section>
-   <section id="projects">
-    <h1>Projects</h1>
 
-    <h3>SportShop Website</h3>
-    <ul>
-        <li>A static e-commerce website for selling sports shoes and clothes, built with HTML, CSS, and JavaScript.</li>
-    </ul>
-    <hr class="center-line">
+    <!-- HIGHLIGHTS -->
+    <section class="highlights container" aria-labelledby="highlights-title">
+      <h2 id="highlights-title" class="sr-only">Highlights from the Steel Defect Inspection project</h2>
+      <ul class="stat-row">
+        <li class="stat">
+          <span class="stat-value">99.3%</span>
+          <span class="stat-label">test accuracy</span>
+        </li>
+        <li class="stat">
+          <span class="stat-value">3.6&nbsp;ms</span>
+          <span class="stat-label">CPU inference / image</span>
+        </li>
+        <li class="stat">
+          <span class="stat-value">8.9&nbsp;MB</span>
+          <span class="stat-label">model size</span>
+        </li>
+      </ul>
+      <p class="stat-caption">Steel defect classifier · MobileNetV2 · ONNX Runtime on a laptop CPU</p>
+    </section>
 
-    <h3>Delivery Management Database</h3>
-    <ul>
-        <li>A database project simulating a delivery company, using Microsoft Access and advanced SQL queries to manage operations.</li>
-    </ul>
-    <hr class="center-line">
+    <!-- AI PROJECTS -->
+    <section class="section container" id="projects" aria-labelledby="ai-projects-title">
+      <p class="eyebrow">Featured work</p>
+      <h2 id="ai-projects-title">AI Projects</h2>
 
-    <h3>Grocery CRUD Website</h3>
-    <ul>
-        <li>A simple CRUD web application for buying groceries, built with PHP to handle create, read, update, and delete operations.</li>
-    </ul>
-    <hr class="center-line">
-</section>
-<section id="recommendations">
-    <h1 id="rech1">Recommendations</h1>
-    <div id="recc">
-     <blockquote cite="https://www.huxley.net/bnw/four.html" class="recommenda">
-    <p>
-       Nour is a highly motivated student with a great passion for learning. She quickly picks up new technologies and delivers impressive results. 
-    </p>
-  </blockquote>
-    <blockquote cite="https://www.huxley.net/bnw/four.html" class="recommenda">
-    <p>
-      Working with Nour on the delivery database project was a pleasure. She demonstrates excellent problem-solving skills and attention to detail.
-    </p>
-  </blockquote>
-    <blockquote cite="https://www.huxley.net/bnw/four.html" class="recommenda">
-    <p>
-      Nour shows creativity and dedication in her projects. Her ability to learn and implement new concepts is truly remarkable.
-    </p>
-  </blockquote>
+      <article class="project-feature">
+        <figure class="project-media">
+          <img src="images/steel-gradcam.png" alt="Grad-CAM heatmaps from MobileNetV2 on twelve steel surface images, two per defect class (crazing, inclusion, patches, pitted surface, rolled-in scale, scratches). Each is classified correctly and the heat concentrates on the defect." loading="lazy" width="1690" height="624">
+          <figcaption class="media-fallback" aria-hidden="true">Grad-CAM preview</figcaption>
+        </figure>
+
+        <div class="project-body">
+          <h3>Steel Defect Inspection</h3>
+          <p class="project-lead">A six-class steel surface defect classifier (NEU dataset) that is accurate, fast on a CPU and explainable.</p>
+
+          <div class="project-steps">
+            <div class="step">
+              <h4>Problem</h4>
+              <p>Classify surface defects on hot-rolled steel into six classes from the NEU dataset, with a model small and fast enough to run on ordinary CPU hardware.</p>
+            </div>
+            <div class="step">
+              <h4>Approach</h4>
+              <p>Transfer learning with MobileNetV2, compared against ResNet18. I checked for data leakage, used Grad-CAM to see what the model looks at, ran robustness tests and exported to ONNX for CPU inference.</p>
+            </div>
+          </div>
+
+          <h4 class="results-title">Results</h4>
+          <ul class="result-tiles">
+            <li><strong>99.3%</strong><span>test accuracy</span></li>
+            <li><strong>3.6 ms</strong><span>per image, laptop CPU (ONNX Runtime)</span></li>
+            <li><strong>8.9 MB</strong><span>model size</span></li>
+            <li class="result-warn"><strong>40%</strong><span>accuracy under mild blur: weakness found, fix planned</span></li>
+          </ul>
+
+          <div class="step">
+            <h4>What I learned</h4>
+            <ul class="learned">
+              <li>A high test score is not the whole story: robustness tests exposed a big drop under blur, so I documented a plan to fix it.</li>
+              <li>Checking for data leakage comes before trusting any metric.</li>
+              <li>Grad-CAM is a quick way to confirm the model looks at the defect, not the background.</li>
+              <li>Latency and size have to be measured on the target hardware, not assumed.</li>
+            </ul>
+          </div>
+
+          <ul class="tags" aria-label="Technologies">
+            <li>PyTorch</li><li>Transfer learning</li><li>ONNX</li><li>Grad-CAM</li><li>Computer vision</li><li>Robustness</li>
+          </ul>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/nournb45/steel-defect-inspection" target="_blank" rel="noopener">View code</a>
+            <span class="btn btn-disabled" aria-disabled="true">Demo (coming soon)</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-placeholder">
+        <h3>Next AI project</h3>
+        <p>Coming soon.</p>
+      </article>
+    </section>
+
+    <!-- OTHER PROJECTS -->
+    <section class="section container" aria-labelledby="other-projects-title">
+      <h2 id="other-projects-title">Other Projects</h2>
+      <div class="card-grid">
+        <article class="card project-card">
+          <figure class="project-media small">
+            <img src="images/netlens.png" alt="NetLens interface showing a visualised network request" loading="lazy" width="600" height="340">
+            <figcaption class="media-fallback" aria-hidden="true">NetLens</figcaption>
+          </figure>
+          <h3>NetLens</h3>
+          <p>An educational web browser that visualises DNS, HTTP, cache, proxy and cookies.</p>
+          <ul class="tags" aria-label="Technologies"><li>TypeScript</li><li>Networking</li></ul>
+          <a class="link-arrow" href="https://github.com/nournb45/netlens" target="_blank" rel="noopener">View code <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section container" id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-group skill-group-main">
+          <h3>AI / Machine Learning</h3>
+          <ul class="chips">
+            <li>Python</li><li>PyTorch</li><li>torchvision</li><li>Transfer learning</li>
+            <li>CNNs (ResNet, MobileNetV2)</li><li>Model evaluation (accuracy, macro-F1, confusion matrices)</li>
+            <li>Explainability (Grad-CAM)</li><li>Robustness testing</li><li>ONNX / ONNX Runtime</li>
+            <li>Mixed-precision GPU training</li><li>pandas</li><li>NumPy</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Engineering</h3>
+          <ul class="chips chips-muted">
+            <li>FastAPI</li><li>Spring Boot</li><li>React</li><li>TypeScript</li><li>Git</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING NEXT -->
+    <section class="section container" aria-labelledby="learning-title">
+      <h2 id="learning-title">What I'm learning next</h2>
+      <ul class="learning-list">
+        <li><span class="learning-num" aria-hidden="true">01</span>LLMs &amp; RAG</li>
+        <li><span class="learning-num" aria-hidden="true">02</span>Model robustness</li>
+        <li><span class="learning-num" aria-hidden="true">03</span>MLOps</li>
+      </ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section container" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About</h2>
+      <div class="about">
+        <img class="about-photo" src="images/me.jpg" alt="Portrait of Nour Nebli" width="240" height="300" loading="lazy">
+        <div class="about-text">
+          <p>I'm a Software Engineering student at ISIMS in Sfax, Tunisia, and I'm looking for an AI/ML internship, remote or on-site.</p>
+          <p>I'm most interested in computer vision, deep learning and getting models into production. I care about the whole path: training and evaluating a model honestly, explaining what it has learned, testing where it breaks, and making it small and fast enough to run where it's needed.</p>
+          <p>My software engineering background (FastAPI, Spring Boot, React) helps me wrap models in real applications.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDATIONS -->
+    <section class="section container" id="recommendations" aria-labelledby="rec-title">
+      <h2 id="rec-title">Recommendations</h2>
+
+      <p id="rec-status" class="rec-status" role="status" aria-live="polite">Loading recommendations…</p>
+      <div id="rec-list" class="rec-list"></div>
+
+      <form id="rec-form" class="rec-form card" novalidate>
+        <h3>Leave a recommendation</h3>
+        <p class="form-hint">Worked or studied with me? I'd be grateful for a few words. Recommendations appear after I approve them.</p>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="rec-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="rec-name" name="name" type="text" required maxlength="80" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="rec-role">Role / relationship</label>
+            <input id="rec-role" name="role" type="text" maxlength="100" placeholder="e.g. Teammate at ISIMS">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rec-linkedin">LinkedIn URL <span class="optional">(optional)</span></label>
+          <input id="rec-linkedin" name="linkedin_url" type="url" maxlength="200" placeholder="https://www.linkedin.com/in/…" autocomplete="url">
+        </div>
+
+        <div class="field">
+          <label for="rec-message">Message <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="rec-message" name="message" rows="5" required minlength="20" maxlength="600" aria-describedby="rec-count"></textarea>
+          <p id="rec-count" class="char-count">0 / 600 characters (minimum 20)</p>
+        </div>
+
+        <!-- Honeypot: hidden from people, bots tend to fill it -->
+        <div class="hp" aria-hidden="true">
+          <label for="rec-website">Website</label>
+          <input id="rec-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button id="rec-submit" class="btn btn-primary" type="submit">Send recommendation</button>
+        <p id="rec-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section container" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p class="contact-lead">Looking for an AI/ML intern? I'd love to hear from you.</p>
+      <ul class="contact-links">
+        <li><a class="btn btn-primary" href="mailto:nournebli666@gmail.com">nournebli666@gmail.com</a></li>
+        <li><a class="btn btn-ghost" href="https://www.linkedin.com/in/nour-nebli-671453318/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a class="btn btn-ghost" href="https://github.com/nournb45" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> Nour Nebli · <a href="#top">Back to top ↑</a></p>
     </div>
-</section>
-<section>
-<form id="recommendation-form">
-<legend>Leave a recommendation</legend>
-        <input type="text" id="author" placeholder="Your name(optional)">
-        <textarea id="message" placeholder="Write your recommendation" required></textarea>
-        <button type="submit">Submit</button>
-    </form>
-</section>
-<footer >
-   <a href="#home"> <img src="images/home.png" width="50px"></a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
   <script src="script.js"></script>
-</footer>
 </body>
 </html>

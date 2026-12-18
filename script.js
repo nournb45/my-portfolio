@@ -59,9 +59,16 @@
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
   sections.forEach(function (s) { if (s) io.observe(s); });
+  // The intro isn't in the menu: nothing is marked while it's on screen
+  const intro = document.getElementById("about");
+  if (intro) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) anchors.forEach(function (a) { a.removeAttribute("aria-current"); });
+    }, { rootMargin: "-45% 0px -50% 0px" }).observe(intro);
+  }
 })();
 
-/* ---------- Each section fades in once (skipped with reduced motion) ---------- */
+/* ---------- Section headings and cards fade in once (skipped with reduced motion) ---------- */
 (function setupReveal() {
   if (!document.documentElement.classList.contains("motion") || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver(function (entries) {
@@ -70,8 +77,8 @@
       io.unobserve(entry.target);
       entry.target.classList.add("is-in");
     });
-  }, { threshold: 0.08 });
-  document.querySelectorAll(".section:not(.about)").forEach(function (el) {
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".section-head, .card, .skill-list, .learning, .contact").forEach(function (el) {
     // Anything already on screen stays visible, so nothing flashes on load
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add("reveal");
@@ -154,7 +161,7 @@
   // Rendering uses textContent only: never innerHTML with visitor text
   function renderCard(rec) {
     const figure = document.createElement("figure");
-    figure.className = "rec-card";
+    figure.className = "card rec-card";
 
     const quote = document.createElement("blockquote");
     quote.textContent = rec.message;

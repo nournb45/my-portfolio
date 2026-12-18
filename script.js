@@ -9,8 +9,8 @@
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     button.setAttribute("aria-label", "Switch to " + (theme === "dark" ? "light" : "dark") + " theme");
-    // Match the browser bar to the page surface token
-    if (metaTheme) metaTheme.setAttribute("content", getComputedStyle(root).getPropertyValue("--ds-surface").trim());
+    // Match the browser bar to the page background
+    if (metaTheme) metaTheme.setAttribute("content", getComputedStyle(root).getPropertyValue("--bg").trim());
   }
 
   apply(root.getAttribute("data-theme") === "light" ? "light" : "dark");
@@ -61,29 +61,23 @@
   sections.forEach(function (s) { if (s) io.observe(s); });
 })();
 
-/* ---------- Sections fade in once (skipped with reduced motion) ---------- */
+/* ---------- Each section fades in once (skipped with reduced motion) ---------- */
 (function setupReveal() {
   if (!document.documentElement.classList.contains("motion") || !("IntersectionObserver" in window)) return;
-  const targets = document.querySelectorAll(".section-head, .card, .next-project, .subsection-title, .legend, .learning, .about, .contact-links");
   const io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      const el = entry.target;
-      io.unobserve(el);
-      el.classList.add("is-in");
-      // Hand the element back to its normal styles (so the hover lift works) after the fade
-      setTimeout(function () { el.classList.remove("reveal", "is-in"); }, 400);
+      io.unobserve(entry.target);
+      entry.target.classList.add("is-in");
     });
-  }, { threshold: 0.1 });
-  targets.forEach(function (el) {
-    // Anything already on screen stays visible, so nothing flashes or shifts on load
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".section:not(.about)").forEach(function (el) {
+    // Anything already on screen stays visible, so nothing flashes on load
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     el.classList.add("reveal");
     io.observe(el);
   });
 })();
-
-document.getElementById("year").textContent = String(new Date().getFullYear());
 
 /* ---------- Recommendations (Supabase) ---------- */
 (function setupRecommendations() {
@@ -160,7 +154,7 @@ document.getElementById("year").textContent = String(new Date().getFullYear());
   // Rendering uses textContent only: never innerHTML with visitor text
   function renderCard(rec) {
     const figure = document.createElement("figure");
-    figure.className = "card rec-card";
+    figure.className = "rec-card";
 
     const quote = document.createElement("blockquote");
     quote.textContent = rec.message;

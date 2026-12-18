@@ -183,6 +183,9 @@ a:hover { text-decoration-thickness: 2px; }
 .card-featured { grid-column: 1 / -1; }
 .card-featured h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); }
 .card-featured .card-body { padding: 1.75rem 2rem 2rem; }
+/* Wide chart: shown whole on its white plot background, never cropped */
+.card-media.chart { background: var(--paper); }
+.card-media.chart img { aspect-ratio: auto; height: auto; object-fit: contain; }
 .next { margin-top: 2rem; color: var(--text-soft); }
 
 /* Grad-CAM before/after: the handle box spans the stage and moves with transform */

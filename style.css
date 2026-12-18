@@ -183,6 +183,11 @@ a:hover { text-decoration-thickness: 2px; }
 .card-featured { grid-column: 1 / -1; }
 .card-featured h3 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2rem); }
 .card-featured .card-body { padding: 1.75rem 2rem 2rem; }
+/* Last card on its own row: screenshot beside the text */
+.card-wide { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.card-wide .card-media { border-bottom: 0; border-right: 1px solid var(--border); }
+.card-wide .card-media img { height: 100%; }
+.card-wide .card-body { align-self: center; }
 .next { margin-top: 2rem; color: var(--text-soft); }
 
 /* Grad-CAM before/after: the handle box spans the stage and moves with transform */
@@ -357,6 +362,9 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) {
   .card-experience { grid-template-columns: minmax(0, 1fr); }
   .experience-figure { border-left: 0; border-top: 1px solid var(--border); }
+  .card-wide { grid-template-columns: minmax(0, 1fr); }
+  .card-wide .card-media { border-right: 0; border-bottom: 1px solid var(--border); }
+  .card-wide .card-media img { height: auto; }
 }
 
 @media (max-width: 760px) {
